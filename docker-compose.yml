@@ -1,0 +1,23 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=https://api-donoyak.intelligent.tj
+    container_name: donoyak-front
+    restart: unless-stopped
+    expose:
+      - "3007"
+    environment:
+      - VIRTUAL_HOST=donoyak.intelligent.tj
+      - VIRTUAL_PORT=3007
+      - LETSENCRYPT_HOST=donoyak.intelligent.tj
+      - LETSENCRYPT_EMAIL=meoutic@gmail.com
+      - NODE_ENV=production
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
