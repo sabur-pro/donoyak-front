@@ -123,6 +123,7 @@ export default function TradePointsPage() {
                     onClick={handleMapClick}
                     height="350px"
                     showControls
+                    enableClustering
                 />
             </div>
 
